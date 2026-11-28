@@ -103,7 +103,15 @@ def by_code(deck: dict) -> dict[str, dict]:
 # what a card claims, derived from the kit
 # --------------------------------------------------------------------------
 
-def binding(kit: dict, *, robot_starts: str | None = None, robot_has: str | None = None,
+# THE STICKS' WORDS CHANGED IN duck-studio #83 (b81da2c, "DuckPad sticks follow Pollen's
+# defaults"): "Translate — …" became "Walk: …" and "Heading — …" became "Turn on x; …". The
+# old words stay accepted so a pinned older checkout still builds the same deck.
+WALK_STICK = ("Walk", "Translate")
+TURN_STICK = ("Turn", "Heading")
+
+
+def binding(kit: dict, *, robot_starts: str | tuple[str, ...] | None = None,
+            robot_has: str | None = None,
             here: str | None = None, slot: str | None = None) -> dict | None:
     for row in kit["pad_bindings"]:
         if robot_starts is not None and not row["robot"].startswith(robot_starts):
@@ -133,16 +141,19 @@ def derive(card: dict, kit: dict) -> dict:
     out = {"studio": False, "pad": None, "takes": [], "goes_under": [], "robot": None}
 
     if action in MOVES:
-        stick = require(binding(kit, robot_starts="Translate" if action.startswith("walk")
-                                else "Heading"), f"for {action}")
+        stick = require(binding(kit, robot_starts=WALK_STICK if action.startswith("walk")
+                                else TURN_STICK), f"for {action}")
         out.update(studio=stick["here"] == "drive", pad=faces[stick["control"]],
                    robot="robot.move")
     elif action == "stop":
         out.update(studio=binding(kit, here="stop") is not None, robot="robot.move at zero")
     elif action in kit["skills"]:
         slot = kit["skills"][action]
-        row = require(binding(kit, here="loadSlot", slot=slot), f"loading {slot}")
-        out.update(studio=True, pad=faces[row["control"]],
+        # A SKILL WITH NO BUTTON IS STILL A STUDIO SKILL. Since #83 the kicks are on no pad
+        # button (the bumpers are emotions, as on Pollen's pad); Studio runs them from the
+        # Moves tab's skill tiles. The card says Studio and names no button.
+        row = binding(kit, here="loadSlot", slot=slot)
+        out.update(studio=True, pad=faces[row["control"]] if row else None,
                    robot=f"robot.do {kit['robotd'][slot]}")
     elif action == "make_sound":
         row = binding(kit, robot_has=sound)
@@ -150,7 +161,7 @@ def derive(card: dict, kit: dict) -> dict:
                    pad=faces[row["control"]] if row else None, robot=f"robot.sound {sound}")
     elif speed:
         sticks = [require(binding(kit, robot_starts=s), "for a stick")
-                  for s in ("Translate", "Heading")]
+                  for s in (WALK_STICK, TURN_STICK)]
         out.update(studio=all(s["here"] == "drive" for s in sticks), robot="scales robot.move")
     elif head:
         row = require(binding(kit, robot_starts="Head mode"), "for head mode")
