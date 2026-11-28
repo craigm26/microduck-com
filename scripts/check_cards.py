@@ -177,17 +177,24 @@ def expect(card: dict, kit: dict) -> tuple[bool, str | None]:
     action, sound = plan.get("action"), plan.get("sound")
     faces, rows = kit["pad_faces"], kit["pad_bindings"]
     by_slot = {row["slot"]: row for row in rows if row["here"] == "loadSlot"}
-    sticks = {row["robot"].split()[0]: row for row in rows if row["control"].endswith("Stick")}
+    # duck-studio #83 renamed the sticks' words ("Translate —" to "Walk:", "Heading —" to
+    # "Turn on x"); either spelling is the same stick.
+    def stick_kind(robot: str) -> str:
+        first = robot.split()[0].rstrip(":")
+        return {"Translate": "Walk", "Heading": "Turn"}.get(first, first)
+    sticks = {stick_kind(row["robot"]): row for row in rows if row["control"].endswith("Stick")}
     if action in ("walk_forward", "walk_backward", "turn_left", "turn_right"):
-        row = sticks.get("Translate" if action.startswith("walk") else "Heading")
+        row = sticks.get("Walk" if action.startswith("walk") else "Turn")
         if row is None:
             return False, None
         return row["here"] == "drive", faces[row["control"]]
     if action == "stop":
         return any(row["here"] == "stop" for row in rows), None
     if action in kit["skills"]:
+        # Studio runs every trick from the Moves tab's skill tiles; a pad button is extra.
+        # Since #83 the kicks have none, and the card names no button for them.
         row = by_slot.get(kit["skills"][action])
-        return (True, faces[row["control"]]) if row else (False, None)
+        return True, (faces[row["control"]] if row else None)
     if action == "make_sound":
         row = next((r for r in rows if re.search(rf"\b{re.escape(sound)}\b", r["robot"].lower())),
                    None)
@@ -412,8 +419,14 @@ def main() -> int:
         problem(f"the format page says no head pose goes to a robot; RobotPlan.Beat has {sorted(beats)}")
     sounds = [r for r in kit["pad_bindings"] if r["robot"].startswith("Mouth")]
     head = [r for r in kit["pad_bindings"] if r["robot"].startswith("Head mode")]
-    if "the bench plays no sound and sends no head pose" in flat[SPEC] and (
-            not sounds or not head or any(r["here"] != "unsupported" for r in sounds + head)):
+    # CHECKED AGAINST THE PLAN, NOT THE PAD. The sentence is about a plan run on the bench, and
+    # DuckIntentPlan says in its own words what such a run keeps but does not send. The pad's
+    # head mode working on Play's live drive (since #83) does not make a plan pose the head.
+    not_sent = " ".join(kit["plans"].get("bench_not_sent", []))
+    bench_sends_no_head = "no head pose" in not_sent
+    bench_plays_no_sound = "no speaker" in not_sent
+    if "the bench plays no sound and sends no head pose" in flat[SPEC] and not (
+            bench_sends_no_head and bench_plays_no_sound):
         problem("the format page says the bench plays no sound and poses no head; the pad "
                 "table now answers one of them here")
     example = bc.row_to_plan(deck, kit)
@@ -449,9 +462,10 @@ def main() -> int:
     rows = kit["pad_bindings"]
     if "The bench in Studio takes walking and the tricks, but no head pose, and it moves no beak." \
             in flat[CARDS]:
-        loads = {r["slot"] for r in rows if r["here"] == "loadSlot"}
-        if not (set(kit["skills"].values()) <= loads and head and sounds
-                and all(r["here"] == "unsupported" for r in head + sounds)):
+        # A plan loads a trick by slot whether or not a pad button does (since #83 the kicks
+        # have no button); the bench's head and beak are DuckIntentPlan's notSent sentences.
+        if not (bench_sends_no_head and bench_plays_no_sound
+                and "twoSkills" in kit["plans"]["bench_refusals"]):
             problem("the note on the bench no longer matches the pad table")
     wheee = [r for r in rows if "wheee" in r["robot"].lower()]
     other = [s for s in words["sounds"] if s != "wheee" and by_code.get(s, {}).get("printed")

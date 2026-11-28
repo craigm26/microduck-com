@@ -4,17 +4,23 @@
       {
         "control": "leftStick",
         "here": "drive",
-        "robot": "Translate \u2014 forward on y, strafe on x",
+        "robot": "Walk: forward on y, strafe on x",
         "slot": null
       },
       {
         "control": "rightStick",
         "here": "drive",
-        "robot": "Heading \u2014 yaw on x; in head mode it poses the head",
+        "robot": "Turn on x; in head mode it poses the head",
         "slot": null
       },
       {
         "control": "a",
+        "here": "loadSlot",
+        "robot": "Sit and stand",
+        "slot": "sitstand"
+      },
+      {
+        "control": "b",
         "here": "loadSlot",
         "robot": "Ground pick",
         "slot": "groundPick"
@@ -22,77 +28,83 @@
       {
         "control": "x",
         "here": "loadSlot",
-        "robot": "Roulade \u2014 a forward roll",
+        "robot": "Nothing until a skill is bound there; held, it repeats",
         "slot": "roulade"
       },
       {
-        "control": "leftBumper",
-        "here": "loadSlot",
-        "robot": "Kick, left",
-        "slot": "kickLeft"
-      },
-      {
-        "control": "rightBumper",
-        "here": "loadSlot",
-        "robot": "Kick, right",
-        "slot": "kickRight"
-      },
-      {
-        "control": "dpadDown",
-        "here": "loadSlot",
-        "robot": "Sit \u2194 stand",
-        "slot": "sitstand"
-      },
-      {
         "control": "y",
-        "here": "unsupported",
-        "robot": "Head mode \u2014 the sticks pose the head",
+        "here": "skill",
+        "robot": "Excited (an emotion)",
         "slot": null
       },
       {
-        "control": "b",
-        "here": "unsupported",
-        "robot": "Body-pose mode \u2014 lean and crouch while standing",
+        "control": "leftBumper",
+        "here": "skill",
+        "robot": "Yes (an emotion)",
+        "slot": null
+      },
+      {
+        "control": "rightBumper",
+        "here": "skill",
+        "robot": "No (an emotion)",
         "slot": null
       },
       {
         "control": "rightTrigger",
         "here": "unsupported",
-        "robot": "Mouth \u2014 and a quack",
+        "robot": "Mouth, and a quack",
         "slot": null
       },
       {
         "control": "leftTrigger",
         "here": "unsupported",
-        "robot": "Mouth \u2014 and the wheee",
+        "robot": "Mouth, and the wheee",
+        "slot": null
+      },
+      {
+        "control": "dpadUp",
+        "here": "selectMode",
+        "robot": "Head mode: the sticks pose the head",
+        "slot": "head"
+      },
+      {
+        "control": "dpadRight",
+        "here": "unsupported",
+        "robot": "Head and move: left stick walks, right stick looks",
+        "slot": null
+      },
+      {
+        "control": "dpadLeft",
+        "here": "selectMode",
+        "robot": "Move mode: the sticks walk, strafe and turn",
+        "slot": "move"
+      },
+      {
+        "control": "dpadDown",
+        "here": "unsupported",
+        "robot": "Body and head: crouch and lean, right stick looks",
         "slot": null
       },
       {
         "control": "start",
         "here": "unsupported",
-        "robot": "Toggle the policy on and off",
-        "slot": null
-      },
-      {
-        "control": "dpadUp",
-        "here": "unsupported",
-        "robot": "Held 3 s \u2014 switch between walk and roller",
+        "robot": "Stand up, then toggle the policy; held 1.5 s, home pose",
         "slot": null
       },
       {
         "control": "select",
         "here": "unsupported",
-        "robot": "Held 2 s \u2014 sit down, then power off",
+        "robot": "Held 2 s, sit and rest with torque off; held 4 s, power off",
         "slot": null
       },
       {
-        "control": "dpadLeft",
+        "control": "leftStickClick",
         "here": "stop",
         "robot": "\u2014",
         "slot": null
       },
       {
-        "control": "dpadRight",
+        "control": "rightStickClick",
         "here": "reset",
         "robot": "\u2014",
         "slot": null
@@ -107,9 +119,11 @@
       "dpadUp": "\u25b2",
       "leftBumper": "LB",
       "leftStick": "L stick",
+      "leftStickClick": "L3",
       "leftTrigger": "LT",
       "rightBumper": "RB",
       "rightStick": "R stick",
+      "rightStickClick": "R3",
       "rightTrigger": "RT",
       "select": "Select",
       "start": "Start",
@@ -118,6 +132,10 @@
     },
     "plan_format": "duck-intent-plan/0",
     "plans": {
+      "bench_not_sent": [
+        "Where the head looks is kept in the plan but not sent: a bench takes a velocity twist and no head pose.",
+        "Sounds are kept in the plan but not played: \\(sounds.joined(separator: )). A bench has no speaker."
+      ],
       "bench_refusals": [
         "nothingToRun",
         "skillNotLast",
@@ -268,7 +286,7 @@
       "rows": 19
     }
   },
-  "duck_studio_commit": "6fa4f5675fb05b7ff114c6da87996ab1708083bc",
+  "duck_studio_commit": "5ac01b4f553fe3fb053576fab64754fa4cdcc2dc",
   "eval_keys_missing": [],
   "formats": {
     "intent": "duck-intent/2",

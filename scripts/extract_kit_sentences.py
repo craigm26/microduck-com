@@ -448,6 +448,11 @@ def read_cards(root: pathlib.Path) -> dict[str, object]:
                                           after=r"^public struct RobotPlan\b"),
         "robot_beats": read_enum_block(root, ROBOT_PLAN, r"^\s*public enum Beat\b",
                                        after=r"^public struct RobotPlan\b"),
+        # WHAT A BENCH RUN KEEPS BUT DOES NOT SEND, in the plan's own words. The cards pages
+        # say the bench poses no head and plays no sound; that is a fact about a PLAN on the
+        # bench, and it used to be checked against the pad table instead, which stopped
+        # being the same thing when the pad's head mode came to Studio (duck-studio #83).
+        "bench_not_sent": read_not_sent(root),
     }
 
     return {
@@ -622,6 +627,19 @@ BALL_CONTROLS_CLAUSE = (
 EIGHT_ROLLOUTS_CLAUSE = (
     "the four authored stair motions in this app get up their flight 0 times in 16"
 )
+
+
+def read_not_sent(root: pathlib.Path) -> list[str]:
+    """Every `notSent.append(...)` sentence in DuckIntentPlan.swift, literals joined."""
+    text = (root / INTENT_PLAN).read_text()
+    out = []
+    for m in re.finditer(r"notSent\.append\((.*?)\)\n", text, re.S):
+        literal = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
+        if literal:
+            out.append(literal)
+    if not out:
+        raise Missing(f"{INTENT_PLAN}: no notSent sentences; the bench claims cannot be checked")
+    return out
 
 
 def main() -> int:
