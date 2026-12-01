@@ -17,6 +17,10 @@ identifying Studio as an independent project.
   noindex, stays out of the sitemap and sets its own security policy in a meta tag, because for
   an unknown path Pages serves it under `/*` alone; `check_wellformed.py` holds all three, and
   `_headers` gives it the full policy at `/404`, the address Pages serves it at by name.
+- `public/studio/index.html` - Studio on a computer: the link to the browser Studio (its own Cloudflare
+  Pages project, `microduck-studio`, built from duck-studio `desktop/`) and the desktop downloads
+  (GitHub releases on duck-studio). The app runs on that other host, so this page, like the rest of the
+  site, has no script and the strict policy; every "Try it" in the header points here.
 - `public/privacy/index.html` - the privacy policy the App Store listing links to. Its URL
   is on the listing for app 6806299485, so the path, filename and trailing slash never change.
 - `public/cards/` - Duck Cards, a printable deck for classrooms: the deck and its lessons
