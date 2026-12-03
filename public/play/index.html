@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play and XR, Microduck Studio</title>
+<meta name="description" content="Play with the practice duck in a browser, a headset or the iPhone and Mac app: send it to a spot, plan a walk, pose it with your hands, kick a ball, race a track.">
+<link rel="canonical" href="https://microduckstudio.com/play/">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101018" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/assets/studio-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=66aba9db0e">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="/">
+      <img src="/assets/studio-icon.png" width="36" height="36" alt="">
+      <span>Microduck Studio<small>Independent project</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#what">Studio</a>
+      <a href="/docs/">Docs</a>
+      <a href="/cards/">Cards</a>
+      <a href="/books/">Books</a>
+      <a href="/train/">Train</a>
+      <a href="/dock/">Dock</a>
+      <a href="/play/" aria-current="page">Play</a>
+      <a href="/studio/">Try it</a>
+      <a href="/#links">Downloads</a>
+      <a class="nav-source" href="https://github.com/craigm26/duck-studio" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="privacy-wrap">
+
+<header class="privacy-header">
+  <h1>Play and XR</h1>
+  <p class="lede">Send the practice duck to a spot, plan a walk and watch a see-through duck try it first, pose it with your hands, kick a ball, or race it round a track. In your browser, in a headset, and in the iPhone and Mac app.</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<div class="note">
+  <p><strong>The practice duck only.</strong> Everything on this page runs on the practice duck, a physics simulation of the Microduck. None of it moves a real duck. Nobody has tried it in a real headset yet: the headset steps are what each browser documents, not what we have seen.</p>
+</div>
+
+<h2 id="modes">The play modes</h2>
+
+<ul>
+  <li><strong>Send to a spot.</strong> Point at the floor and the duck walks there.</li>
+  <li><strong>Plan, then Go.</strong> A see-through ghost duck walks the plan first, so you see where it ends up. Press Go and the practice duck walks it.</li>
+  <li><strong>Pose with your hands.</strong> In a headset, turn your head and the duck's head turns; raise your hand and it lifts its neck. On a screen, drag. Keep the pose for later.</li>
+  <li><strong>Safe area.</strong> Draw a fence on the floor. The duck will not walk out of it.</li>
+  <li><strong>Laser pointer.</strong> Point at the floor and hold. The duck chases the dot.</li>
+  <li><strong>Ball.</strong> Put a ball down where you point. The duck walks up and kicks it with the foot on its side.</li>
+  <li><strong>Race track.</strong> Point out gates on the floor and drive through them in order for a lap time. The best lap is kept.</li>
+  <li><strong>Talk to the duck.</strong> Say a sentence with a clear feeling in it (hello, happy, excited, curious, sad) and the duck turns its head to match. There is a 3 second countdown first, and you can cancel it. A plain sentence gets nothing.</li>
+  <li><strong>Controls help.</strong> The controls, shown where you are looking.</li>
+</ul>
+
+<p>Every change of state is written as a caption, for example: Your duck looked happy, because you said "good duck". You can follow everything the duck does without sound.</p>
+
+<h2 id="browser">In your browser and in a headset</h2>
+
+<p><a class="text-link" href="https://microduck-sim.pages.dev/" rel="noopener">Open the practice duck page <span aria-hidden="true">›</span></a></p>
+
+<p>The modes are in its Play and XR card. With a mouse or a finger, click the floor in the picture. In a browser that offers WebXR, an AR or VR button on the picture puts the duck on your floor or on a virtual one, and you play with your hands or controllers.</p>
+
+<p><a href="https://microduck-sim.pages.dev/#xrhelp" rel="noopener">Use it in XR, step by step</a> has the instructions for each device:</p>
+
+<ul>
+  <li><strong>Samsung Galaxy XR and other Android XR headsets</strong>, in Chrome: AR on your floor, with hands or controllers.</li>
+  <li><strong>Meta Quest 3, 3S, Pro and Quest 2</strong>, in the Meta Horizon Browser: AR on your floor.</li>
+  <li><strong>Pico 4 and Pico 4 Ultra</strong>, in the Pico Browser: VR, on a virtual floor. AR is not confirmed there.</li>
+  <li><strong>Apple Vision Pro</strong>, in Safari: VR only. Safari on visionOS has no AR session, so the duck stands in a virtual room.</li>
+  <li><strong>An Android phone</strong>, in Chrome: AR through the camera.</li>
+  <li><strong>Chrome on a computer, without a headset</strong>: Meta's Immersive Web Emulator extension stands in for a Quest.</li>
+  <li><strong>iPhone and iPad</strong>: Safari has no WebXR, so no AR or VR button appears. The play modes still work with your finger on the picture. For the duck on your floor, use the app.</li>
+</ul>
+
+<p>Listening uses the browser's own speech recognition. In Chrome that can send your voice to Google. The text box and the example sentences always work instead.</p>
+
+<p>How it is built, and why: <a href="https://github.com/craigm26/duckbench/blob/main/docs/xr-control.md" rel="noopener">the design note on GitHub</a>.</p>
+
+<h2 id="web-studio">In web Studio</h2>
+
+<p><a class="text-link" href="https://microduck-studio-2id.pages.dev/" rel="noopener">Open Studio in your browser <span aria-hidden="true">›</span></a></p>
+
+<p>Web Studio has the same play modes on its physics duck, in a Play panel, except talking: the page has no microphone access, so Talk to the duck is hidden there. The desktop downloads on <a href="/studio/">Studio on a computer</a> are version 0.1, from before Play, and do not have it yet.</p>
+
+<h2 id="app">In the iPhone and Mac app</h2>
+
+<p><a class="text-link" href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">Join the TestFlight beta <span aria-hidden="true">›</span></a></p>
+
+<ul>
+  <li><strong>Build 111</strong>, on TestFlight now, has the duck reacting to what you say, with the countdown and the caption.</li>
+  <li><strong>Build 112</strong> adds Play, in the Lab. On iPhone the practice duck stands on your real floor in AR. On the Mac it stands on a stage. Build 112 is not on TestFlight yet.</li>
+</ul>
+
+<p>Play in the app is new. Its rules are covered by the app's tests; it has not been tried on a phone on a real floor yet.</p>
+
+<h2 id="new">What is new</h2>
+
+<ul>
+  <li><strong>2 December 2026.</strong> Play modes, captions and the step by step XR instructions on the practice duck page. The same modes in web Studio. The duck reacting to what you say in app build 111. Play in app build 112, not on TestFlight yet.</li>
+</ul>
+
+<p>Tell us what works and what does not on the <a href="/feedback/">feedback page</a>.</p>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner wrap">
+    <div>
+      <p class="footer-title">Microduck Studio</p>
+      <p class="meta">A little robot. Plenty to discover.</p>
+    </div>
+    <div class="footer-copy">
+      <p><strong>This is not the official Microduck app.</strong> Pollen Robotics make the robot: <a href="https://pollen-robotics.com/microduck/" rel="noopener">Microduck, by Pollen Robotics</a> · <a href="https://pollen-robotics.com/" rel="noopener">Pollen Robotics</a>.</p>
+      <p>Microduck Studio is an independent project. It is not made by, endorsed by, or affiliated with Pollen Robotics. Microduck is their robot; this is an independent owner's app for it.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Studio</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/cards/">Duck Cards</a>
+        <a href="/books/">Books</a>
+        <a href="/train/">Train a duck</a>
+        <a href="/dock/">Build a dock</a>
+        <a href="/play/">Play and XR</a>
+        <a href="/science/">Evidence</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/craigm26/microduck-com" rel="noopener">Website source</a>
+        <a href="/feedback/">Feedback</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
