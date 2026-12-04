@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101018" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/assets/studio-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=66aba9db0e">
+<link rel="stylesheet" href="/assets/site.css?v=48cecb2b3d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,50 +27,96 @@
       <a href="/train/">Train</a>
       <a href="/dock/">Dock</a>
       <a href="/play/">Play</a>
-      <a href="/studio/">Try it</a>
+      <a href="/studio/" aria-current="page">Try it</a>
       <a href="/#links">Downloads</a>
       <a class="nav-source" href="https://github.com/craigm26/duck-studio" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
-<div class="privacy-wrap">
+<div class="subpage-wide">
 
-<header class="privacy-header">
+<header class="subpage-hero">
+  <p class="launch-pill"><span class="launch-dot" aria-hidden="true"></span>Web Studio &amp; Desktop v0.2.0</p>
   <h1>Studio on a computer</h1>
-  <p class="lede">The practice duck, posing and motions, with a mouse and a keyboard. In your browser, or as an app for Windows and Linux.</p>
+  <p class="lede">Drive the practice duck, pose it joint by joint, author motions, and test Play modes with a mouse, keyboard or gamepad. Instant in your browser, or standalone on Windows and Linux.</p>
+  <div class="ctas">
+    <a class="cta" href="https://microduck-studio-2id.pages.dev/" rel="noopener">Open Studio in your browser</a>
+    <a class="cta secondary" href="#desktop">Download desktop app</a>
+  </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" class="subpage-body">
 
-<p><a class="text-link" href="https://microduck-studio-2id.pages.dev/" rel="noopener">Open Studio in your browser <span aria-hidden="true">›</span></a></p>
-
-<p>Nothing to install. It runs best in Chrome or Edge on a laptop or desktop. The first visit downloads about 45 MB: the physics engine, the robot and its trained policies.</p>
-
-<h2 id="what">What it does</h2>
-
-<ul>
-  <li><strong>Play.</strong> Drive the practice duck with W A S D or the arrow keys, the on-screen stick or a gamepad. The A, B, X and Y buttons kick, roll and pick up. Esc or Space stops it.</li>
-  <li><strong>Moves.</strong> Every skill the practice duck has, one press each, and the motions you kept.</li>
-  <li><strong>Poses.</strong> Drag a handle on any joint, or use the slider and number for it. Undo, redo, mirror, and keep the pose by name.</li>
-  <li><strong>Motions.</strong> Put poses in order, set the timing, and run it on the practice duck.</li>
-  <li><strong>Play modes.</strong> Send the duck to a spot, plan then Go, pose with your hands, a safe area, a laser pointer, a ball and a race track, in the browser version. <a href="/play/">More on Play and XR</a>.</li>
-  <li><strong>Draft with words.</strong> Ask for a motion or a pose. It runs on Ollama on your own computer, or with your own Claude or OpenAI key, which goes straight from your computer to that service.</li>
-</ul>
-
-<p>Poses save as <code>.duckpose</code> files and motions as <code>.duckintent</code> files, the same files the iPhone and Mac app open. The duck is the same simulation the iPhone app uses: MuJoCo physics running the policies Pollen Robotics trained.</p>
+<div class="launch-stage-wrap">
+  <a class="launch-stage" href="https://microduck-studio-2id.pages.dev/" rel="noopener" aria-label="Open Microduck Studio in your browser">
+    <div class="launch-stage-bar" aria-hidden="true">
+      <span class="launch-dots"><span></span><span></span><span></span></span>
+      <span class="launch-stage-label">Microduck Studio · Web &amp; Desktop</span>
+      <span class="launch-stage-open">Launch in browser ›</span>
+    </div>
+    <img src="/assets/studio-preview.webp" width="1440" height="900" alt="Microduck Studio running in the browser with the 3D Microduck on its physics floor, drive controls, and collapsed Play mode bar">
+  </a>
+  <p class="launch-stage-caption">Nothing to install in the browser. Runs best in Chrome or Edge on a laptop or desktop; the first visit downloads about 45 MB (MuJoCo physics engine, robot model, and trained policies).</p>
+</div>
 
 <h2 id="desktop">The desktop app</h2>
 
-<p>The same Studio as a window of its own. The Windows build (0.2.0) includes the play modes, Talk to the duck, and optional local speech-reaction sidecar support.</p>
+<p>The same Studio in its own window. The Windows 0.2.0 build includes the streamlined Play modes, 1-tap Talk to the duck, direct Settings access, and optional local speech-reaction sidecar support.</p>
 
-<ul>
-  <li><a href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.2.0/Microduck-Studio_0.2.0_windows_x64-setup.exe" rel="noopener">Windows 10 and 11, installer (0.2.0)</a>: installs for you alone, no administrator needed. The installer is not signed yet, so Windows SmartScreen warns about it; choose More info, then Run anyway.</li>
-  <li><a href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.1.0/Microduck-Studio_0.1.0_linux_arm64.deb" rel="noopener">Linux on ARM, .deb (0.1.0)</a>: Raspberry Pi 5 and other 64-bit ARM computers running Debian or Ubuntu. Install with <code>sudo apt install ./Microduck-Studio_0.1.0_linux_arm64.deb</code>.</li>
-  <li><a href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.1.0/Microduck-Studio_0.1.0_linux_aarch64.AppImage" rel="noopener">Linux on ARM, AppImage (0.1.0)</a>: runs without installing. Mark it executable, then open it.</li>
-</ul>
+<div class="dl-grid">
+  <div class="dl-card primary">
+    <h3>Windows 10 &amp; 11</h3>
+    <p class="dl-meta">Installer · v0.2.0 (x64)</p>
+    <p>Per-user installer, no administrator needed. Includes Play modes, Talk, and local sidecar support. SmartScreen may warn because it is unsigned yet; choose More info, then Run anyway.</p>
+    <a class="cta" href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.2.0/Microduck-Studio_0.2.0_windows_x64-setup.exe" rel="noopener">Download Windows installer</a>
+  </div>
+  <div class="dl-card">
+    <h3>Linux on ARM (.deb)</h3>
+    <p class="dl-meta">Debian / Ubuntu · v0.1.0 (arm64)</p>
+    <p>Built for Raspberry Pi 5 and 64-bit ARM desktops. Install with <code>sudo apt install ./Microduck-Studio_0.1.0_linux_arm64.deb</code>.</p>
+    <a class="cta secondary" href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.1.0/Microduck-Studio_0.1.0_linux_arm64.deb" rel="noopener">Download .deb package</a>
+  </div>
+  <div class="dl-card">
+    <h3>Linux on ARM (AppImage)</h3>
+    <p class="dl-meta">Portable · v0.1.0 (aarch64)</p>
+    <p>Runs without installing. Mark the file executable, then open it on Raspberry Pi 5 or any 64-bit ARM Linux desktop.</p>
+    <a class="cta secondary" href="https://github.com/craigm26/duck-studio/releases/download/desktop-v0.1.0/Microduck-Studio_0.1.0_linux_aarch64.AppImage" rel="noopener">Download AppImage</a>
+  </div>
+</div>
 
-<p><a href="https://github.com/craigm26/duck-studio/releases" rel="noopener">Every build and its checksums</a> are on GitHub.</p>
+<p><a class="text-link" href="https://github.com/craigm26/duck-studio/releases" rel="noopener">Every build and its SHA-256 checksums on GitHub <span aria-hidden="true">›</span></a></p>
+
+<h2 id="what">What it does</h2>
+
+<div class="feature-grid">
+  <div class="card">
+    <h3>Play &amp; drive</h3>
+    <p>Drive the practice duck with W A S D or the arrow keys, the on-screen stick or a gamepad. The A, B, X and Y buttons kick, roll and pick up. Esc or Space stops it.</p>
+  </div>
+  <div class="card">
+    <h3>Play modes &amp; Talk</h3>
+    <p>Send the duck to a spot, plan then Go, draw a safe area, chase a laser dot, kick a ball, race gates, or tap Talk in the Windows app. <a href="/play/">More on Play and XR</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Moves</h3>
+    <p>Every skill the practice duck has, one press each, alongside the custom motions you saved.</p>
+  </div>
+  <div class="card">
+    <h3>Poses</h3>
+    <p>Drag a handle on any joint, or use the slider and number for it. Undo, redo, mirror, and keep the pose by name.</p>
+  </div>
+  <div class="card">
+    <h3>Motions</h3>
+    <p>Put poses in order, set the timing, and run the whole sequence on the physics practice duck.</p>
+  </div>
+  <div class="card">
+    <h3>Draft with words</h3>
+    <p>Ask for a motion or a pose using Ollama on your own computer, or your own Claude or OpenAI key sent directly from your machine.</p>
+  </div>
+</div>
+
+<p style="margin-top:1.5rem">Poses save as <code>.duckpose</code> files and motions as <code>.duckintent</code> files, the same files the iPhone and Mac app open. The duck is the same simulation the iPhone app uses: MuJoCo physics running the policies Pollen Robotics trained.</p>
 
 <h2 id="not-yet">Not yet</h2>
 

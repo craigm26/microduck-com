@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101018" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/assets/studio-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=66aba9db0e">
+<link rel="stylesheet" href="/assets/site.css?v=48cecb2b3d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,44 +47,87 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="product-name">Microduck Studio for iPhone, iPad and Mac</p>
-    <h1 id="hero-title">Your Microduck.<br>Your next idea.</h1>
-    <p class="lede">Read its policies. Write a motion. Measure what it does in physics. An independent app for your Microduck adventures.</p>
-    <ul class="facts">
-      <li>Free. No account or tracking.</li>
-      <li>iOS 17 or later.</li>
-      <li>Not the official Microduck app. Independent of <a href="https://pollen-robotics.com/" rel="noopener">Pollen Robotics</a>.</li>
-      <li>Open source, Apache-2.0.</li>
-    </ul>
-    <div class="ctas">
-      <a class="cta" href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">Join the TestFlight beta</a>
-      <a class="cta secondary" href="/docs/#get-started">Explore the docs</a>
+  <div class="launch-band">
+    <section class="launch-hero wrap" aria-labelledby="hero-title">
+      <p class="launch-pill"><span class="launch-dot" aria-hidden="true"></span>Web, iPhone, iPad, Mac, Windows &amp; Linux</p>
+      <h1 id="hero-title">Your Microduck.<br><span class="accent-word">Your next idea.</span></h1>
+      <p class="lede">Drive a real physics Microduck in seconds, talk to it, author motions, inspect trained policies, and measure what they actually do on a bench.</p>
+      <div class="ctas">
+        <a class="cta" href="https://microduck-studio-2id.pages.dev/" rel="noopener">Try in browser now</a>
+        <a class="cta secondary" href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">Get iPhone &amp; Mac beta</a>
+        <a class="cta ghost" href="/studio/#desktop">Windows &amp; Linux <span aria-hidden="true">›</span></a>
+      </div>
+      <ul class="facts">
+        <li>Free, no account or tracking</li>
+        <li>Real MuJoCo physics locally</li>
+        <li>Open source, Apache-2.0</li>
+        <li>Independent of <a href="https://pollen-robotics.com/" rel="noopener">Pollen Robotics</a></li>
+      </ul>
+    </section>
+
+    <div class="wrap launch-stage-wrap">
+      <a class="launch-stage" href="https://microduck-studio-2id.pages.dev/" rel="noopener" aria-label="Open Microduck Studio live in your browser">
+        <div class="launch-stage-bar" aria-hidden="true">
+          <span class="launch-dots"><span></span><span></span><span></span></span>
+          <span class="launch-stage-label">Microduck Studio · Live MuJoCo physics stage</span>
+          <span class="launch-stage-open">Open live ›</span>
+        </div>
+        <img src="/assets/studio-preview.webp" width="1440" height="900" alt="Microduck Studio running in the browser with a 3D Microduck standing on a teal physics floor beside a ball, drive stick, action buttons, and a compact Talk and Mode bar">
+      </a>
+      <p class="launch-stage-caption">Runs Pollen Robotics' trained policies in real MuJoCo physics right on your device. No install needed for Web Studio.</p>
     </div>
-    <p class="hair">Requires Apple's free TestFlight app. There is no App Store release yet, and no date to give you for one.</p>
-  </section>
+  </div>
 
   <div class="wrap">
-    <section class="studio-feature" aria-labelledby="studio-title">
-      <figure class="studio-art">
-        <img src="/assets/studio-icon.png" width="1024" height="1024" alt="Microduck Studio's illustrated duck app icon">
-        <figcaption>Microduck Studio app artwork</figcaption>
-      </figure>
-      <div class="studio-feature-copy">
-        <h2 id="studio-title">Make a move.<br>See what happens.</h2>
-        <p>A place to explore the little robot you own, or are waiting for. Look inside a trained policy, build a motion, then put it through a physics bench.</p>
-        <p>Start on your phone. Bring your own bench when you are ready to measure.</p>
-        <a class="text-link" href="/docs/#get-started">Get to know Studio <span aria-hidden="true">›</span></a>
+    <section class="platform-section" aria-labelledby="platforms-title">
+      <div class="section-heading">
+        <h2 id="platforms-title">Pick where you want to start.</h2>
+        <p>Same physics duck, same open <code>.duckpose</code> and <code>.duckintent</code> files across every platform.</p>
+      </div>
+      <div class="platform-grid">
+        <a class="platform-card featured" href="https://microduck-studio-2id.pages.dev/" rel="noopener">
+          <span class="platform-tag">Instant · Browser</span>
+          <h3>Web Studio</h3>
+          <p>Open and drive in Chrome or Edge. Play modes, joint posing, keyframe motions, and local physics with zero install.</p>
+          <span class="platform-action">Open Web Studio <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="platform-card" href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">
+          <span class="platform-tag">TestFlight · Build 115</span>
+          <h3>iPhone, iPad &amp; Mac</h3>
+          <p>Life-size AR on your floor, 1-tap Talk and speech reactions, on-device MuJoCo bench, policies, and open evaluations.</p>
+          <span class="platform-action">Join TestFlight beta <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="platform-card" href="/studio/#desktop">
+          <span class="platform-tag">Desktop · v0.2.0</span>
+          <h3>Windows &amp; Linux</h3>
+          <p>Standalone desktop window for Windows 10/11 (0.2.0 installer with Talk and sidecar support) and Linux ARM.</p>
+          <span class="platform-action">Download desktop app <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="platform-card" href="/play/">
+          <span class="platform-tag">AR &amp; VR · WebXR</span>
+          <h3>Play &amp; Headsets</h3>
+          <p>Send the duck to a spot, plan a walk with a ghost preview, kick a ball, race gates, or try WebXR on Quest, Android XR and Vision Pro.</p>
+          <span class="platform-action">Explore Play &amp; XR <span aria-hidden="true">›</span></span>
+        </a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="what">
       <div class="section-heading">
-        <h2 id="what">Room to experiment.</h2>
-        <p>From the network that drives a duck to the motion you make your own. Here is what you can explore in Studio.</p>
+        <h2 id="what">Built for real experiments.</h2>
+        <p>From the neural network that balances the duck to the motions and evaluations you share. Here is what ships in Studio.</p>
       </div>
 <div class="feature-grid">
   <div class="card">
+    <span class="card-kicker">Play &amp; Talk</span>
+    <h3>Interactive play modes</h3>
+    <p>Send the duck to a spot, preview a planned path with a ghost duck, kick a
+    ball, race a track, or tap Talk so it reacts to what you say. Every change
+    prints a clear caption, and Build 115 adds configurable Expressiveness and
+    an instant Cancel button.</p>
+  </div>
+  <div class="card">
+    <span class="card-kicker">Networks</span>
     <h3>Policies</h3>
     <p>Load a trained <code>.onnx</code>, see what is inside it, and check
     whether it is one of Pollen's. Blend two into a third, or search one's
@@ -92,12 +135,15 @@
     where every other phone's Community list can find it.</p>
   </div>
   <div class="card">
-    <h3>Motions</h3>
-    <p>Write a motion keyframe by keyframe, or describe it in words and let a
-    language model draft it. Every angle it writes is checked against the
-    robot's own joint travel before you see it.</p>
+    <span class="card-kicker">Authoring</span>
+    <h3>Motions &amp; poses</h3>
+    <p>Pose the duck joint by joint, write a motion keyframe by keyframe, or
+    describe it in words and let a language model draft it. Every angle it
+    writes is checked against the robot's own joint travel before you see
+    it.</p>
   </div>
   <div class="card">
+    <span class="card-kicker">Physics</span>
     <h3>The bench</h3>
     <p>The app carries the bench: MuJoCo runs on the phone itself, and a machine
     on your own network can be a bench too. Either one runs a policy or a motion
@@ -106,15 +152,11 @@
     it.</p>
   </div>
   <div class="card">
-    <h3>Challenges</h3>
-    <p>Two published challenges, both open, both unmet. Score an entrant on the
-    same grid the published numbers were measured on, edit it, and score it
-    again.</p>
-  </div>
-  <div class="card">
-    <h3>The Lab</h3>
-    <p>A life size duck on your floor in AR, synthesised duck calls, soccer, and
-    a room capture that writes real scene geometry.</p>
+    <span class="card-kicker">AR &amp; Benchmarks</span>
+    <h3>The Lab &amp; challenges</h3>
+    <p>A life size duck on your floor in AR, synthesised duck calls, soccer,
+    room capture that writes real scene geometry, and two open published
+    challenges you can score on the same grid.</p>
   </div>
 <!-- EVALSTATE:CARD:BEGIN -->
   <div class="card" id="card-eval-shipped">
@@ -128,43 +170,31 @@
 <div class="note" id="hardware">
   <p><strong>Nobody has the hardware yet.</strong> Pollen Robotics' first
   Microduck deliveries are around Christmas 2026. Everything here runs against a
-  trained policy on your phone, a physics bench on your own network, or a
-  recorded motion. Nothing on this site is talking to a robot. The app can find a
-  duck over Bluetooth and ask what it is. With a small bridge running on the
-  robot's own computer it can drive the duck from the sticks on Play and put a
-  policy file on that computer's disk, and the screen that drives it says
-  plainly that it is moving a real robot with no reset.</p>
+  trained policy on your phone or computer, a physics bench on your own network,
+  or a recorded motion. Nothing on this site is talking to a robot. The iPhone
+  and Mac app can find a duck over Bluetooth and ask what it is. With a small
+  bridge running on the robot's own computer it can drive the duck from the
+  sticks on Play and put a policy file on that computer's disk, and the screen
+  that drives it says plainly that it is moving a real robot with no reset.</p>
 </div>
     </section>
 
     <section class="section" aria-labelledby="play-title">
-      <div class="section-heading">
-        <h2 id="play-title">Play with the practice duck.</h2>
-        <p>New on 2 December: send it to a spot, plan a walk and watch a see-through duck try it first, pose it with your hands, kick a ball, race a track, or talk to it. Every change is written as a caption. The practice duck only; none of it moves a real duck.</p>
+      <div class="studio-feature">
+        <figure class="studio-art">
+          <img src="/assets/studio-icon.png" width="1024" height="1024" alt="Microduck Studio's illustrated duck app icon">
+          <figcaption>Microduck Studio · iPhone, iPad &amp; Mac</figcaption>
+        </figure>
+        <div class="studio-feature-copy">
+          <h2 id="play-title">Talk to it.<br>Watch it react.</h2>
+          <p>Say something with a clear feeling and watch the practice duck respond with matched head motion and readable captions. Switch between Drive and Talk in one tap, or tune Expressiveness in Settings.</p>
+          <p>Available in TestFlight Build 115 (iPhone, iPad and Mac), Windows Desktop 0.2.0, and the practice duck browser page.</p>
+          <div class="ctas" style="margin-top:1.25rem">
+            <a class="cta" href="/play/">Explore Play &amp; XR</a>
+            <a class="text-link" href="/docs/#get-started">Getting started guide <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
       </div>
-<div class="feature-grid">
-  <div class="card">
-    <h3>In a browser or headset</h3>
-    <p>The <a href="https://microduck-sim.pages.dev/" rel="noopener">practice duck page</a>
-    has the play modes, and an AR or VR button where the browser offers WebXR.
-    <a href="https://microduck-sim.pages.dev/#xrhelp" rel="noopener">Step by step
-    instructions</a> for Android XR, Quest, Pico, Vision Pro and Android phones.
-    Not tried in a real headset yet.</p>
-  </div>
-  <div class="card">
-    <h3>In web Studio</h3>
-    <p>The same modes on <a href="https://microduck-studio-2id.pages.dev/" rel="noopener">Studio
-    in your browser</a>, except talking, because the page has no microphone
-    access.</p>
-  </div>
-  <div class="card">
-    <h3>In the app</h3>
-    <p>Build 111 on TestFlight has the duck reacting to what you say. Build
-    112 adds Play, with the duck on your real floor in AR on iPhone and on a
-    stage on the Mac. Both are on TestFlight for iPhone and Mac.</p>
-  </div>
-</div>
-      <p style="margin-top:1.4rem"><a class="text-link" href="/play/">Everything about Play and XR <span aria-hidden="true">›</span></a></p>
     </section>
 
     <section class="section" aria-labelledby="cards-title">
@@ -180,6 +210,35 @@
           <p>Every card is named in Studio's own words, and the format is open for anyone who wants to build a reader.</p>
           <a class="text-link" href="/cards/">Meet Duck Cards <span aria-hidden="true">›</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="universe-title">
+      <div class="section-heading">
+        <h2 id="universe-title">More to explore.</h2>
+        <p>Interactive books, training guides, printable hardware, and the measured numbers behind every claim.</p>
+      </div>
+      <div class="universe-grid">
+        <a class="universe-card u-books" href="/books/">
+          <h3>Books &amp; Story</h3>
+          <p>Four interactive 3D learning books on walking robots, plus an illustrated read-aloud picture book.</p>
+          <span class="platform-action">Browse the shelf <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="universe-card u-train" href="/train/">
+          <h3>Train a Duck</h3>
+          <p>Step-by-step RL training guides for Windows, Linux, Mac, iPhone, and the Pollen Arena.</p>
+          <span class="platform-action">Pick your machine <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="universe-card u-dock" href="/dock/">
+          <h3>Build a Dock</h3>
+          <p>3D-print and wire a MicroDock v3 charging pad so your duck can walk home and recharge.</p>
+          <span class="platform-action">Open build guide <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="universe-card u-science" href="/science/">
+          <h3>Evidence</h3>
+          <p>Measured benchmarks, simulation limits, and reproducible logs checked against the app source.</p>
+          <span class="platform-action">Read the evidence <span aria-hidden="true">›</span></span>
+        </a>
       </div>
     </section>
 
@@ -210,13 +269,14 @@
         <a class="text-link" href="/docs/#links">All downloads and resources <span aria-hidden="true">›</span></a>
       </div>
       <ul class="download-links">
-        <li><a href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">Get the TestFlight beta <span>iPhone, iPad and Mac</span></a></li>
-        <li><a href="/studio/">Use Studio on a computer <span>In your browser, or for Linux and Windows</span></a></li>
-        <li><a href="/play/">Play and XR <span>Practice duck in a browser or headset</span></a></li>
+        <li><a href="https://microduck-studio-2id.pages.dev/" rel="noopener">Open Web Studio <span>Instant in Chrome or Edge</span></a></li>
+        <li><a href="https://testflight.apple.com/join/S36AnsKr" rel="noopener">Get the TestFlight beta <span>iPhone, iPad and Mac · Build 115</span></a></li>
+        <li><a href="/studio/#desktop">Download for Windows &amp; Linux <span>Windows 0.2.0 installer · Linux ARM</span></a></li>
+        <li><a href="/play/">Play &amp; XR <span>Practice duck in a browser or headset</span></a></li>
         <li><a href="/duckbench-bundle.zip">Download the bench <span>Desktop bundle</span></a></li>
         <li><a href="/cards/print/">Print Duck Cards <span>For classrooms</span></a></li>
         <li><a href="/dock/">Build a charging dock <span>Print it, then let the duck park</span></a></li>
-        <li><a href="https://github.com/craigm26/duck-studio" rel="noopener">Explore the source <span>GitHub</span></a></li>
+        <li><a href="https://github.com/craigm26/duck-studio" rel="noopener">Explore the source <span>GitHub · Apache-2.0</span></a></li>
         <li><a href="https://pollen-robotics.com/microduck/" rel="noopener">Meet the Microduck robot <span>By Pollen Robotics</span></a></li>
       </ul>
     </section>
