@@ -229,10 +229,24 @@ told what you picked.</p>
 <h2>Permissions the app asks for</h2>
 
 <h3>Camera</h3>
-<p>Used only in the Lab, and only when you choose to put a duck on your own
-floor. It finds the floor so the duck can be drawn at its real size on it.
-<strong>No image is recorded, stored, or transmitted.</strong> Every Lab mode
-also works on a rendered stage with the camera off.</p>
+<p>Used only when you choose one of these: "Your floor", which finds the floor
+so the duck can be drawn at its real size on it; Room capture, which scans the
+room around you; Mimic, which reads where your joints are so the duck can stand
+the way you stand; Hands-free, described below; and scanning the setup code
+label on your duck. <strong>No image is recorded, stored, or transmitted.</strong>
+Every mode that draws a duck also works on a rendered stage with the camera
+off.</p>
+
+<h3>Face data (Hands-free)</h3>
+<p>Hands-free lets you drive the duck with your face instead of the sticks.
+When you turn it on, the front TrueDepth camera (the one Face ID uses) reads,
+through Apple's ARKit, four things each frame: which way your head is turned,
+how far your chin is tipped, how far your eyebrows are raised and how far your
+mouth is open. The app uses those four numbers at once to steer and stop the
+duck, then drops them with the frame. <strong>No face data, image or face mesh
+is stored, sent anywhere, shared with anyone or used for anything else</strong>,
+including identifying you, advertising or analytics. It stops when you turn
+Hands-free off, leave Drive, switch ducks or leave the app.</p>
 
 <h3>Local network</h3>
 <p>Used to find computers on your own network running the physics bench, the
