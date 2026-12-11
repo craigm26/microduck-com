@@ -286,7 +286,7 @@
       "rows": 19
     }
   },
-  "duck_studio_commit": "7e94b9379ab5521fac18475ad669a12a651b1c98",
+  "duck_studio_commit": "136a9bf1682176b0ac7c0a35625d79ca02ee10e9",
   "eval_keys_missing": [],
   "formats": {
     "intent": "duck-intent/2",
